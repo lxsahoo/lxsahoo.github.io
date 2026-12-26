@@ -304,7 +304,7 @@ h1{font-size:clamp(40px,7vw,90px);font-weight:750;font-stretch:84%;line-height:.
 const show=(id,focus)=>{bs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})};
 bs.forEach((b,i)=>{b.onclick=()=>show(b.getAttribute('aria-controls'));b.onkeydown=e=>{let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?bs.length-1:null;if(n===null)return;e.preventDefault();n=(n+bs.length)%bs.length;show(bs[n].getAttribute('aria-controls'),true)}});
 const ids=bs.map(b=>b.getAttribute('aria-controls'));
-const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h)){show(h);document.getElementById('background').scrollIntoView()}};
+const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h)){show(h);const go=()=>document.getElementById('background').scrollIntoView();go();setTimeout(go,60);addEventListener('load',go,{once:true})}};
 addEventListener('hashchange',fromHash);fromHash();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(ids.includes(h)){e.preventDefault();show(h);document.getElementById('background').scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+h)}});
 })();
