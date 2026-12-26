@@ -401,9 +401,9 @@ ro.observe(cv);run();$('again').onclick=run;
 #cb form button{border:0;border-radius:10px;padding:0 14px;background:var(--river);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
 @media print{#cb,#cb-btn{display:none}}
 </style>
-<button id="cb-btn" aria-expanded="false" aria-controls="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask me</button>
-<section id="cb" role="dialog" aria-label="Questions about Laxminarayan Sahoo">
-<header><b>Ask about my work<small>Answers to common questions</small></b><button id="cb-x" aria-label="Close">×</button></header>
+<button id="cb-btn" aria-expanded="false" aria-controls="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span lang="bn">কবি-বট</span></button>
+<section id="cb" role="dialog" aria-label="কবি-বট, questions about Laxminarayan Sahoo">
+<header><b><span lang="bn">কবি-বট</span><small>Ask about my work, books and poems</small></b><button id="cb-x" aria-label="Close">×</button></header>
 <div id="cb-log" aria-live="polite"></div>
 <div id="cb-chips"></div>
 <form id="cb-f"><input id="cb-i" placeholder="Type a question…" aria-label="Your question" autocomplete="off"><button>Send</button></form>
@@ -437,7 +437,7 @@ const answer=q=>{const t=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e 
  return best?best.a:`I don't have an answer to that here. Please send your question to <a href="mailto:${M}?subject=${encodeURIComponent('Question from website')}&body=${encodeURIComponent(q)}">${M}</a> and I will reply myself.`};
 const ask=q=>{q=q.trim();if(!q)return;add(q,1);setTimeout(()=>add(answer(q)),250)};
 const c=document.getElementById('cb-chips');chips.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);c.appendChild(b)});
-let first=true;const toggle=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(first){add(`Namaskar! I can answer common questions about my research, books, poems and more. What would you like to know?`);first=false}inp.focus()}};
+let first=true;const toggle=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(first){add(`Namaskar! I am কবি-বট (Kobi-Bot), half poet, half machine. I can answer common questions about my research, books, poems and more. What would you like to know?`);first=false}inp.focus()}};
 btn.onclick=()=>toggle(!box.classList.contains('open'));document.getElementById('cb-x').onclick=()=>{toggle(false);btn.focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){toggle(false);btn.focus()}});
 document.getElementById('cb-f').onsubmit=e=>{e.preventDefault();ask(inp.value);inp.value=''};
