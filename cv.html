@@ -34,7 +34,7 @@ const links=qa('.hero .prof a').map(a=>`<a href="${a.href}">${a.textContent}</a>
 const P=id=>clean(d.getElementById(id));
 out.innerHTML=`<h1>Laxminarayan Sahoo</h1>
 <p class="sub">Professor, Department of Computer and Information Science, Raiganj University, Raiganj 733134, West Bengal, India</p>
-<p class="ct">lxsahoo@raiganjuniversity.ac.in · lxsahoo@gmail.com · <a href="https://lxsahoo.github.io">lxsahoo.github.io</a><br>${links}</p>
+<p class="ct">lxsahoo@raiganjuniversity.ac.in · lxsahoo@gmail.com · Mobile/WhatsApp: +91 99323 37688 · <a href="https://lxsahoo.github.io">lxsahoo.github.io</a><br>${links}</p>
 <h2>Profile</h2><p>${intro?intro.textContent:''}</p>
 <h2>Research areas</h2><ul>${res}</ul>
 <h2>Academic positions</h2>${P('teaching')}
