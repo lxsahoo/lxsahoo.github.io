@@ -269,42 +269,46 @@ h1{font-size:clamp(40px,7vw,90px);font-weight:750;font-stretch:84%;line-height:.
 .two ul{padding-left:20px}.two .h2b{margin-top:48px}.two dl+p,.two h2+p{color:var(--soft);margin:-8px 0 14px}.two li{margin:6px 0}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="background"><div class="in two">
-<div id="teaching"><h2>Teaching</h2><p>Over twenty-one years of teaching mathematics, computer science and AI, from undergraduate classes to Ph.D. coursework.</p><dl>
-<div><dt>Professor of Computer and Information Science</dt><dd><span>Raiganj University, present position</span></dd></div>
-<div><dt>Associate Professor of Computer and Information Science</dt><dd><span>Raiganj University. The department's first Associate Professor.</span></dd></div>
-<div><dt>Associate Professor in Mathematics</dt><dd><span>Raniganj Girls' College, Paschim Bardhaman</span></dd></div>
-<div><dt>Assistant Professor in Mathematics</dt><dd><span>Raniganj Girls' College, including a term at Burdwan Raj College</span></dd></div>
-</dl>
-
-<h2 class="h2b">Recognition</h2><ul>
-<li>Institute Medal and Academic Excellence Prize, 24th Convocation, VNIT Nagpur</li>
-<li>Prof. M. N. Gopalan Award for Best Ph.D. Thesis in Operations Research, Operational Research Society of India</li>
-<li>MHRD Fellowship, Government of India, during the M.Tech programme at IIT (ISM) Dhanbad</li>
-<li>Qualified GATE with All India Rank 41, and CSIR-UGC NET</li></ul>
-<h3>Editorial work</h3><ul>
-<li>Editorial Board Member, Scientific Reports</li>
-<li>Academic Editor, Mathematical Problems in Engineering</li>
-<li>Associate Editor, Journal of Graphic Era University</li>
-<li>Reviewer for Swarm and Evolutionary Computation, Computers &amp; Industrial Engineering, Applied Mathematics and Computation, Neural Computing and Applications and other journals</li></ul>
-</div>
-<div><h2>Education</h2><dl>
-<div><dt>M.Tech in Applied Artificial Intelligence</dt><dd><span>Department of Electronics and Communication Engineering (ECE), VNIT Nagpur. First in the programme, CGPA 9.55. Thesis: Studies on Integrated Machine Learning, Deep Learning, and Transformer-Based Techniques for Heart Disease Prediction. Supervisor: Dr. Ankit A. Bhurane, Department of Electronics and Communication Engineering, VNIT Nagpur.</span></dd></div>
+<style>
+.bgt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.bgt button{font:600 15px/1.2 inherit;font-family:inherit;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.bgt button[aria-selected=true]{background:var(--river);border-color:var(--river);color:#fff}
+.bgt button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.bgp{max-width:820px}.bgp .bgh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bgp>p{margin:0 0 14px}.bgp>p.lead{color:var(--soft)}.bgp dl div{padding:13px 0;border-top:1px solid var(--line)}.bgp dt{font-weight:700}.bgp dd span{display:block;color:var(--soft)}
+.bgp ul{padding-left:20px}.bgp li{margin:8px 0}
+</style>
+<section class="band" id="background"><div class="in">
+<h2>Background</h2>
+<div class="bgt" role="tablist" aria-label="Background"><button role="tab" id="tb-education" aria-controls="education" aria-selected="true" tabindex="0">Education</button><button role="tab" id="tb-teaching" aria-controls="teaching" aria-selected="false" tabindex="-1">Teaching</button><button role="tab" id="tb-supervision" aria-controls="supervision" aria-selected="false" tabindex="-1">Ph.D. supervision</button><button role="tab" id="tb-recognition" aria-controls="recognition" aria-selected="false" tabindex="-1">Recognition</button><button role="tab" id="tb-editorial" aria-controls="editorial" aria-selected="false" tabindex="-1">Editorial work</button><button role="tab" id="tb-projects" aria-controls="projects" aria-selected="false" tabindex="-1">Research projects</button><button role="tab" id="tb-memberships" aria-controls="memberships" aria-selected="false" tabindex="-1">Memberships</button></div>
+<div role="tabpanel" id="education" aria-labelledby="tb-education" class="bgp"><h3 class="bgh">Education</h3><dl><div><dt>M.Tech in Applied Artificial Intelligence</dt><dd><span>Department of Electronics and Communication Engineering (ECE), VNIT Nagpur. First in the programme, CGPA 9.55. Thesis: Studies on Integrated Machine Learning, Deep Learning, and Transformer-Based Techniques for Heart Disease Prediction. Supervisor: Dr. Ankit A. Bhurane, Department of Electronics and Communication Engineering, VNIT Nagpur.</span></dd></div>
 <div><dt>Ph.D. in Mathematics</dt><dd><span>University of Burdwan. Thesis: Studies on Reliability Optimization Problems by Genetic Algorithm. Supervisors: Prof. A. K. Bhunia, Department of Mathematics, The University of Burdwan, and the late Prof. Dilip Roy, Centre for Management Studies, The University of Burdwan.</span></dd></div>
 <div><dt>M.Sc. in Applied Mathematics with Oceanology and Computer Programming</dt><dd><span>Vidyasagar University</span></dd></div>
-<div><dt>B.Sc. Honours in Mathematics</dt><dd><span>Midnapore College</span></dd></div>
-</dl>
-<h3>Doctoral supervision</h3><p>Six scholars have completed their Ph.D. under my guidance, among them Avishek Banerjee (2019), Subhradeep Maitra (2023), Supriyan Sen (2024), Rakhi Das (2024) and Sanchita Guchhait (2026). Sumanta Lal Ghosh submitted his thesis on 7 December 2026, and I am currently supervising Nivedita Kuity, Rajibul Hossain and Anirban Biswas.</p>
-<h3>Research projects</h3><ul>
-<li>Principal Investigator, Localized Nonlinear Spectral (LNS) Transform for wireless localization and advanced signal processing, Raiganj University minor research project (ongoing)</li>
-<li>Research project funded by the University Grants Commission (completed)</li></ul>
-<h3>Memberships</h3><ul>
-<li>Life Member, Soft Computing Research Society, New Delhi</li>
+<div><dt>B.Sc. Honours in Mathematics</dt><dd><span>Midnapore College</span></dd></div></dl></div><div role="tabpanel" id="teaching" aria-labelledby="tb-teaching" class="bgp" hidden><h3 class="bgh">Teaching</h3><p class="lead">Over twenty-one years of teaching mathematics, computer science and AI, from undergraduate classes to Ph.D. coursework.</p><dl><div><dt>Professor of Computer and Information Science</dt><dd><span>Raiganj University, present position</span></dd></div>
+<div><dt>Associate Professor of Computer and Information Science</dt><dd><span>Raiganj University. The department's first Associate Professor.</span></dd></div>
+<div><dt>Associate Professor in Mathematics</dt><dd><span>Raniganj Girls' College, Paschim Bardhaman</span></dd></div>
+<div><dt>Assistant Professor in Mathematics</dt><dd><span>Raniganj Girls' College, including a term at Burdwan Raj College</span></dd></div></dl></div><div role="tabpanel" id="supervision" aria-labelledby="tb-supervision" class="bgp" hidden><h3 class="bgh">Ph.D. supervision</h3><p>Six scholars have completed their Ph.D. under my guidance, among them Avishek Banerjee (2019), Subhradeep Maitra (2023), Supriyan Sen (2024), Rakhi Das (2024) and Sanchita Guchhait (2026). Sumanta Lal Ghosh submitted his thesis on 7 December 2026, and I am currently supervising Nivedita Kuity, Rajibul Hossain and Anirban Biswas.</p></div><div role="tabpanel" id="recognition" aria-labelledby="tb-recognition" class="bgp" hidden><h3 class="bgh">Recognition</h3><ul><li>Institute Medal and Academic Excellence Prize, 24th Convocation, VNIT Nagpur</li>
+<li>Prof. M. N. Gopalan Award for Best Ph.D. Thesis in Operations Research, Operational Research Society of India</li>
+<li>MHRD Fellowship, Government of India, during the M.Tech programme at IIT (ISM) Dhanbad</li>
+<li>Qualified GATE with All India Rank 41, and CSIR-UGC NET</li></ul></div><div role="tabpanel" id="editorial" aria-labelledby="tb-editorial" class="bgp" hidden><h3 class="bgh">Editorial work</h3><ul><li>Editorial Board Member, Scientific Reports</li>
+<li>Academic Editor, Mathematical Problems in Engineering</li>
+<li>Associate Editor, Journal of Graphic Era University</li>
+<li>Reviewer for Swarm and Evolutionary Computation, Computers &amp; Industrial Engineering, Applied Mathematics and Computation, Neural Computing and Applications and other journals</li></ul></div><div role="tabpanel" id="projects" aria-labelledby="tb-projects" class="bgp" hidden><h3 class="bgh">Research projects</h3><ul><li>Principal Investigator, Localized Nonlinear Spectral (LNS) Transform for wireless localization and advanced signal processing, Raiganj University minor research project (ongoing)</li>
+<li>Research project funded by the University Grants Commission (completed)</li></ul></div><div role="tabpanel" id="memberships" aria-labelledby="tb-memberships" class="bgp" hidden><h3 class="bgh">Memberships</h3><ul><li>Life Member, Soft Computing Research Society, New Delhi</li>
 <li>Fellow Member, ISROSET</li>
 <li>Life Member, <a href="https://saamathsc.co.in/life-members.php" target="_blank" rel="noopener">Sridharacharya Academy of Mathematical Sciences</a> (Mem. No. LFM-246)</li>
-<li>Life Member, <a href="https://www.nfbindia.in/" target="_blank" rel="noopener">National Academy of Molecular Biology and Genetics</a> (NAMBAG)</li></ul>
-</div>
+<li>Life Member, <a href="https://www.nfbindia.in/" target="_blank" rel="noopener">National Academy of Molecular Biology and Genetics</a> (NAMBAG)</li></ul></div>
 </div></section>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.bgt [role=tab]')];
+const show=(id,focus)=>{bs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})};
+bs.forEach((b,i)=>{b.onclick=()=>show(b.getAttribute('aria-controls'));b.onkeydown=e=>{let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?bs.length-1:null;if(n===null)return;e.preventDefault();n=(n+bs.length)%bs.length;show(bs[n].getAttribute('aria-controls'),true)}});
+const ids=bs.map(b=>b.getAttribute('aria-controls'));
+const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h)){show(h);document.getElementById('background').scrollIntoView()}};
+addEventListener('hashchange',fromHash);fromHash();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(ids.includes(h)){e.preventDefault();show(h);document.getElementById('background').scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+h)}});
+})();
+</script>
 </main>
 
 <style>
