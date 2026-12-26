@@ -84,15 +84,10 @@ h1{font-size:clamp(40px,7vw,90px);font-weight:750;font-stretch:84%;line-height:.
 @media(max-width:800px){.news .in{grid-template-columns:minmax(0,1fr)}.nl li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band news" id="news"><div class="in">
-<div><h2 data-bn="খবর">News</h2><p class="wsh"><a id="wa-all" href="#" target="_blank" rel="noopener">Share news on WhatsApp</a> <span>Post it to your WhatsApp status or send it to a friend.</span></p><ul class="nl"><li><time>December 2026</time><span>Sumanta Lal Ghosh submitted his Ph.D. thesis on multi-criteria decision making with machine learning.</span></li><li><time>December 2026</time><span>Resource person at the three-day workshop on Mathematics for Machine Learning, Gangarampur College.</span></li><li><time>2026</time><span>Two open-access textbooks: <i>Three Languages, One Programming Mind</i> and <i>Mathematics for Machine Learning</i>.</span></li><li><time>2026</time><span>Sanchita Guchhait was awarded her Ph.D.</span></li><li><time>September 2026</time><span>Institute Medal and Academic Excellence Prize, 24th Convocation, VNIT Nagpur, for topping the M.Tech in Applied Artificial Intelligence.</span></li><li><time>Coming soon</time><span>«শালকুসুম», my new love-story novel in Bengali.</span></li></ul></div>
+<div><h2 data-bn="খবর">News</h2><p class="wsh"><a href="https://wa.me/919932337688" target="_blank" rel="noopener">My WhatsApp · +91 99323 37688</a> <span>Save my number to see my WhatsApp status updates.</span></p><ul class="nl"><li><time>December 2026</time><span>Sumanta Lal Ghosh submitted his Ph.D. thesis on multi-criteria decision making with machine learning.</span></li><li><time>December 2026</time><span>Resource person at the three-day workshop on Mathematics for Machine Learning, Gangarampur College.</span></li><li><time>2026</time><span>Two open-access textbooks: <i>Three Languages, One Programming Mind</i> and <i>Mathematics for Machine Learning</i>.</span></li><li><time>2026</time><span>Sanchita Guchhait was awarded her Ph.D.</span></li><li><time>September 2026</time><span>Institute Medal and Academic Excellence Prize, 24th Convocation, VNIT Nagpur, for topping the M.Tech in Applied Artificial Intelligence.</span></li><li><time>Coming soon</time><span>«শালকুসুম», my new love-story novel in Bengali.</span></li></ul></div>
 <aside class="potd" aria-labelledby="potd-l"><small id="potd-l" data-bn="আজকের কবিতা">POEM OF THE DAY · আজকের কবিতা</small><b lang="bn" id="potd-t"></b><p lang="bn" id="potd-b"></p><a href="#poems" id="potd-a" data-bn="পুরো কবিতা পড়ুন">Read the full poem</a></aside>
 </div></section>
-<script>
-addEventListener('DOMContentLoaded',()=>{const U='https://lxsahoo.github.io/#news',w=t=>'https://wa.me/?text='+encodeURIComponent(t);
-const items=[...document.querySelectorAll('.nl li')];
-items.forEach(li=>{const t=li.querySelector('time').textContent,x=li.querySelector('span').textContent;const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.textContent='Share on WhatsApp';a.href=w(t+': '+x+'\n— Laxminarayan Sahoo\n'+U);li.querySelector('span').append(a)});
-document.getElementById('wa-all').href=w('News from Laxminarayan Sahoo\n\n'+items.slice(0,4).map(li=>'• '+li.querySelector('span').textContent).join('\n')+'\n\n'+U);});
-</script>
+
 
 <script>
 addEventListener('DOMContentLoaded',()=>{const ps=[...document.querySelectorAll('.pm')];if(!ps.length)return;const d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%ps.length,pm=ps[k];
