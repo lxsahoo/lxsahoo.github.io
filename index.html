@@ -359,5 +359,68 @@ seed();const ro=new ResizeObserver(size);
 ro.observe(cv);run();$('again').onclick=run;
 }
 </script>
+<style>
+#cb-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--hot);color:#fff;font:600 15px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#cb-btn svg{width:20px;height:20px}
+#cb{position:fixed;right:20px;bottom:80px;z-index:61;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 110px));display:none;flex-direction:column;background:light-dark(#fff,#0d2f35);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:400 15px/1.5 system-ui,sans-serif}
+#cb.open{display:flex}
+#cb header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--river);color:#fff}
+#cb header b{flex:1;font-size:15px}#cb header small{display:block;font-weight:400;opacity:.8;font-size:12px}
+#cb-x{border:0;background:none;color:#fff;font-size:22px;width:36px;height:36px;cursor:pointer;border-radius:8px}
+#cb-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cb-m{max-width:88%;padding:9px 13px;border-radius:14px;white-space:pre-line}
+.cb-b{background:light-dark(#eef5f5,#163f46);align-self:flex-start;border-bottom-left-radius:4px}
+.cb-u{background:var(--hot);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.cb-m a{color:var(--link)}.cb-u a{color:#fff}
+#cb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#cb-chips button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 11px;font:500 13px/1.2 system-ui,sans-serif;cursor:pointer;min-height:32px}
+#cb form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#cb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:transparent;color:var(--ink);font:inherit}
+#cb form button{border:0;border-radius:10px;padding:0 14px;background:var(--river);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+@media print{#cb,#cb-btn{display:none}}
+</style>
+<button id="cb-btn" aria-expanded="false" aria-controls="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask me</button>
+<section id="cb" role="dialog" aria-label="Questions about Laxminarayan Sahoo">
+<header><b>Ask about my work<small>Answers to common questions</small></b><button id="cb-x" aria-label="Close">×</button></header>
+<div id="cb-log" aria-live="polite"></div>
+<div id="cb-chips"></div>
+<form id="cb-f"><input id="cb-i" placeholder="Type a question…" aria-label="Your question" autocomplete="off"><button>Send</button></form>
+</section>
+<script>
+(()=>{
+const M='lxsahoo@gmail.com';
+const go=(id,t)=>`<a href="#${id}" data-go>${t}</a>`;
+const K=[
+{k:['research','area','work on','interest','topic','গবেষণা'],a:`My research is about making good decisions from uncertain information:\n• Reliability and evolutionary optimization (genetic algorithms, particle swarm)\n• Fuzzy multi-criteria decision making (Fermatean and Pythagorean fuzzy sets)\n• Wireless sensor networks and graphs\n• Machine learning and signal processing, including transformer models for heart disease prediction\n\nMore in ${go('research','Research')}.`},
+{k:['paper','publication','journal','article','doi','cite','citation','প্রকাশনা'],a:`There are 88 journal papers, book chapters and conference papers on this site, from 2010 to 2026. You can search them by title, author, journal or year in ${go('papers','Papers')}.`},
+{k:['evolutionary','genetic','ga ','pso','swarm','reliability'],a:`Genetic algorithms and reliability optimization are where my research began: my Ph.D. thesis was "Studies on Reliability Optimization Problems by Genetic Algorithm" (University of Burdwan). I still work on GA, PSO and hybrid methods. See ${go('papers','Papers')} and filter by Optimization.`},
+{k:['fuzzy','mcdm','topsis','decision'],a:`I work on fuzzy multi-criteria decision making: score functions, similarity measures and ranking methods for Fermatean and Pythagorean fuzzy sets, and hybrids with K-means, TOPSIS and reinforcement learning. See ${go('papers','Papers')}.`},
+{k:['book','textbook','edited','বই'],a:`My books include Three Languages, One Programming Mind and Mathematics for Machine Learning (both open access, 2026), Advanced Optimization and Operations Research (Springer, 2020), Advanced Operations Research (2011), and several edited Springer volumes. All are in ${go('books','Books')}.`},
+{k:['novel','story','fiction','where the poems','shalkusum','শালকুসুম','উপন্যাস','গল্প'],a:`My first novel, Where the Poems Went Silent (White Falcon Publishing, 2025), follows Amit from the village of Gopiballavpur into academic life, and the three women who shape how he understands love.\n\nComing soon: «শালকুসুম», a new love-story novel in Bengali. See ${go('novel','Novel')}.`},
+{k:['poem','poetry','kobita','kabita','কবিতা','poet'],a:`I write love poems in Bengali, about waiting, silence and the things left unsaid. Thirty of them are in ${go('poems','Poems')}; tap any title to read it.`},
+{k:['phd','ph.d','supervis','guide','scholar','doctoral','research student'],a:`Six scholars have completed their Ph.D. under my guidance, and several more are in progress. If you are interested in doctoral work in optimization, fuzzy decision making or AI, please write to me at <a href="mailto:${M}">${M}</a> with your CV and research interest.`},
+{k:['educat','degree','qualif','study','studied','m.tech','vnit','background','শিক্ষা'],a:`• M.Tech in Applied Artificial Intelligence, Department of ECE, VNIT Nagpur (first in the programme, CGPA 9.55)\n• Ph.D. in Mathematics, University of Burdwan\n• M.Sc. in Applied Mathematics with Oceanology and Computer Programming, Vidyasagar University\n• B.Sc. Honours in Mathematics, Midnapore College\n\nSee ${go('background','Background')}.`},
+{k:['award','prize','medal','honou','recogni'],a:`Recognition includes the Institute Medal and Academic Excellence Prize (VNIT Nagpur), the Prof. M. N. Gopalan Award for Best Ph.D. Thesis in Operations Research (ORSI), and the MHRD Fellowship. I qualified CSIR-NET and GATE.`},
+{k:['editor','editorial','review','journal board'],a:`I am an Editorial Board Member of Scientific Reports, Academic Editor of Mathematical Problems in Engineering, and Associate Editor of the Journal of Graphic Era University.`},
+{k:['collaborat','work together','project','joint'],a:`I am happy to hear about collaborations in optimization, fuzzy decision making, AI or wireless sensor networks. Please write to <a href="mailto:${M}">${M}</a>.`},
+{k:['contact','email','mail','reach','address','where','university','office','যোগাযোগ'],a:`Email: <a href="mailto:${M}">${M}</a> or <a href="mailto:lxsahoo@raiganjuniversity.ac.in">lxsahoo@raiganjuniversity.ac.in</a>\nDepartment of Computer and Information Science, Raiganj University, Raiganj 733134, West Bengal, India.`},
+{k:['who','about','yourself','introduce','professor','কে'],a:`I am Laxminarayan Sahoo, Professor of Computer and Information Science at Raiganj University. I work on optimization, evolutionary algorithms, fuzzy decision making and AI, and I write Bengali love stories and poems.`},
+{k:['hello','hi ','hey','namaskar','নমস্কার','hii'],a:`Namaskar! Ask me about my research, papers, books, poems, novel, Ph.D. supervision or how to get in touch.`},
+{k:['thank','ধন্যবাদ'],a:`You are welcome. Write any time to <a href="mailto:${M}">${M}</a>.`}];
+const chips=['Research','Books','Poems','Novel','Ph.D. supervision','Contact'];
+const log=document.getElementById('cb-log'),box=document.getElementById('cb'),btn=document.getElementById('cb-btn'),inp=document.getElementById('cb-i');
+const add=(h,who)=>{const d=document.createElement('div');d.className='cb-m '+(who?'cb-u':'cb-b');if(who)d.textContent=h;else d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight};
+const answer=q=>{const t=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of K){const n=e.k.filter(w=>t.includes(w)).length;if(n>sc){sc=n;best=e}}
+ return best?best.a:`I don't have an answer to that here. Please send your question to <a href="mailto:${M}?subject=${encodeURIComponent('Question from website')}&body=${encodeURIComponent(q)}">${M}</a> and I will reply myself.`};
+const ask=q=>{q=q.trim();if(!q)return;add(q,1);setTimeout(()=>add(answer(q)),250)};
+const c=document.getElementById('cb-chips');chips.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);c.appendChild(b)});
+let first=true;const toggle=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(first){add(`Namaskar! I can answer common questions about my research, books, poems and more. What would you like to know?`);first=false}inp.focus()}};
+btn.onclick=()=>toggle(!box.classList.contains('open'));document.getElementById('cb-x').onclick=()=>{toggle(false);btn.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){toggle(false);btn.focus()}});
+document.getElementById('cb-f').onsubmit=e=>{e.preventDefault();ask(inp.value);inp.value=''};
+log.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a&&innerWidth<700)toggle(false)});
+})();
+</script>
+
 </body>
 </html>
