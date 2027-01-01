@@ -1,5 +1,5 @@
 /* Rangabati: offline reading. Bump V with every site update. */
-const V='52', S='rangabati-shell-'+V, P='rangabati-pages-'+V, F='rangabati-fonts';
+const V='53', S='rangabati-shell-'+V, P='rangabati-pages-'+V, F='rangabati-fonts';
 const SHELL=['./','plus.css?v='+V,'plus.js?v='+V,'cover.jpg?v='+V,'maa.jpg','manifest.webmanifest','icon-192.png'];
 addEventListener('install',e=>{e.waitUntil(caches.open(S).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('rangabati-')&&![S,P,F].includes(n)).map(n=>caches.delete(n)))).then(()=>clients.claim()))});
