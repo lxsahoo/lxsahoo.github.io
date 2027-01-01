@@ -62,9 +62,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   const have=async()=>{const c=await caches.open(C);return (await c.keys()).length>=L.length};
   have().then(v=>v&&ok()).catch(()=>{});
   ob.addEventListener('click',async()=>{ob.disabled=true;is.textContent='';let n=0,bad=0;try{const c=await caches.open(C),q=[...L];
-    await Promise.all(Array.from({length:6},async()=>{while(q.length){const u=q.shift();try{if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch{bad++}n++;ob.textContent='নামছে… '+bn(Math.round(n/L.length*100))+'%'}}));
+    await Promise.all(Array.from({length:6},async()=>{while(q.length){const u=q.shift();try{if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch{bad++}n++;ob.textContent='ডাউনলোড হচ্ছে… '+bn(Math.round(n/L.length*100))+'%'}}));
     navigator.storage?.persist?.().catch(()=>{});
-    if(bad){ob.disabled=false;ob.textContent='বাকিটা নামান';is.textContent='কয়েকটা পাতা নামেনি। নেট দেখে আবার চাপুন।'}else ok()}catch{ob.disabled=false;ob.textContent='আবার চেষ্টা করুন';is.textContent='এই ব্রাউজারে রাখা গেল না।'}});
+    if(bad){ob.disabled=false;ob.textContent='বাকিটা ডাউনলোড করুন';is.textContent='কয়েকটা পাতা ডাউনলোড হয়নি। নেট দেখে আবার চাপুন।'}else ok()}catch{ob.disabled=false;ob.textContent='আবার চেষ্টা করুন';is.textContent='এই ব্রাউজারে রাখা গেল না।'}});
 }else ob.hidden=true;
 let ev=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>{ib.disabled=true;ib.textContent='ফোনে রাখা হয়েছে ✓';is.textContent=''});
