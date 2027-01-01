@@ -1,0 +1,29 @@
+{
+ "name": "রঙ্গবতী: বাংলা অনলাইন পত্রিকা",
+ "short_name": "রঙ্গবতী",
+ "lang": "bn",
+ "id": "/rangabati/",
+ "start_url": "/rangabati/",
+ "scope": "/rangabati/",
+ "display": "standalone",
+ "background_color": "#faf3e3",
+ "theme_color": "#7a1022",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
