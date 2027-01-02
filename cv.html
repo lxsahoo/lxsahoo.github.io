@@ -28,7 +28,7 @@ const intro=qa('.hero p').find(p=>/By profession/.test(p.textContent));
 const res=qa('#research .res > div').map(x=>`<li><b>${q('h3',x).textContent}.</b> ${q('p',x).innerHTML}</li>`).join('');
 const pubs=qa('#list li').map(li=>{const doi=q('a[href*="doi.org"]',li);const sp=q('span',li).cloneNode(true);sp.querySelectorAll('a').forEach(a=>a.remove());
  return `<li><span class="y">${q('time',li).textContent}</span> <b>${q('b',li).textContent}</b>. ${sp.textContent.trim()}${doi?' doi:'+doi.href.split('doi.org/')[1]:''}</li>`}).join('');
-const bm=[...src.matchAll(/\['([^']*)','([^']*)','([^']*)'/g)].filter(m=>/\d{4}/.test(m[2]));
+const bm=[...src.matchAll(/\['([^']*)','([^']*)','([^']*)'/g)].filter(m=>/, \d{4}$/.test(m[2]));
 const books=bm.map(m=>`<li><b>${m[1]}</b>. ${m[2]}. ${m[3].split(' Free')[0]}</li>`).join('');
 const links=qa('.hero .prof a').map(a=>`<a href="${a.href}">${a.textContent}</a>`).join(' · ');
 const P=id=>clean(d.getElementById(id));
